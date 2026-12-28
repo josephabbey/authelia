@@ -156,6 +156,7 @@ const (
 )
 
 var (
+
 	// ErrIdentityDisabled is returned when the claims mapping of a provider refused the sign in.
 	ErrIdentityDisabled = errors.New("the claims mapping disabled the sign in")
 
@@ -168,6 +169,12 @@ var (
 
 	// ErrGitHubResponseInvalid is returned when a GitHub response could not be used.
 	ErrGitHubResponseInvalid = errors.New("the github response is invalid")
+)
+
+const (
+	// logoutReplayIssuer is what the used Logout Tokens are recorded with in place of an issuer. The key of each token is
+	// already specific to its issuer and client.
+	logoutReplayIssuer = "external_identity_logout"
 )
 
 const (
