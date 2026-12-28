@@ -298,6 +298,10 @@ const (
 const (
 	timeoutExternalIdentityFlow    = time.Minute * 3
 	timeoutExternalIdentityPending = time.Minute * 15
+
+	// lifespanExternalIdentityLogout is how long a reported logout is kept for the sign ins which are in progress, which
+	// is longer than a sign in can take.
+	lifespanExternalIdentityLogout = time.Minute * 5
 )
 
 const (
@@ -370,10 +374,11 @@ const (
 )
 
 const (
-	logoutTriggerUser           = "user"
-	logoutTriggerClient         = "client"
-	logoutTriggerPasswordChange = "password_change"
-	logoutTriggerPasswordReset  = "password_reset"
+	logoutTriggerUser                     = "user"
+	logoutTriggerClient                   = "client"
+	logoutTriggerPasswordChange           = "password_change"
+	logoutTriggerPasswordReset            = "password_reset"
+	logoutTriggerExternalIdentityUnlinked = "external_identity_unlinked"
 )
 
 var (
